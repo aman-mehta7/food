@@ -130,7 +130,7 @@ export function Hero() {
             className="absolute inset-0"
             style={{
               background:
-              "radial-gradient(circle at 68% 48%, rgba(196, 43, 35, 0.13) 0%, rgba(239, 228, 214, 0.6) 36%, transparent 72%)",
+              "radial-gradient(circle at 18% 46%, rgba(47, 111, 68, 0.12) 0%, transparent 52%), radial-gradient(circle at 68% 48%, rgba(196, 43, 35, 0.13) 0%, rgba(239, 228, 214, 0.6) 36%, transparent 72%)",
             }}
           />
         </motion.div>
@@ -151,9 +151,9 @@ export function Hero() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: EASE_OUT }}
-              className="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-muted"
+              className="inline-flex items-center gap-2.5 rounded-full border border-fresh/25 bg-fresh/[0.07] px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.16em] text-fresh"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              <span className="h-1.5 w-1.5 rounded-full bg-fresh" />
               <span>Bite Kitchen · Interactive Menu</span>
             </motion.div>
 
@@ -207,7 +207,7 @@ export function Hero() {
 
               <Link
                 href="/menu"
-                className="inline-flex items-center justify-center rounded-full border border-border bg-surface/80 px-6 py-3.5 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:bg-surface-muted"
+                className="inline-flex items-center justify-center rounded-full border border-fresh/30 bg-fresh/[0.06] px-6 py-3.5 text-sm font-medium text-fresh backdrop-blur-sm transition-colors hover:bg-fresh/[0.12]"
               >
                 Explore full menu
               </Link>
@@ -217,33 +217,33 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.32, ease: EASE_OUT }}
-              className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-border/80 pt-6"
+              className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-fresh/20 pt-6"
             >
               <div>
-                <dt className="text-xs uppercase tracking-wider text-muted">
-                  Delivery
-                </dt>
-                <dd className="mt-0.5 font-[family-name:var(--font-display)] text-base text-foreground">
-                  20–30 min
-                </dd>
+                  <dt className="text-xs uppercase tracking-wider text-fresh/85">
+                    Delivery
+                  </dt>
+                  <dd className="mt-0.5 font-[family-name:var(--font-display)] text-base text-foreground">
+                    20–30 min
+                  </dd>
               </div>
-              <div aria-hidden="true" className="h-7 w-px bg-border" />
+              <div aria-hidden="true" className="h-7 w-px bg-fresh/20" />
               <div>
-                <dt className="text-xs uppercase tracking-wider text-muted">
-                  Signature
-                </dt>
-                <dd className="mt-0.5 font-[family-name:var(--font-display)] text-base text-foreground">
-                  Smash Burger · $12.50
-                </dd>
+                  <dt className="text-xs uppercase tracking-wider text-fresh/85">
+                    Signature
+                  </dt>
+                  <dd className="mt-0.5 font-[family-name:var(--font-display)] text-base text-foreground">
+                    Smash Burger · $12.50
+                  </dd>
               </div>
-              <div aria-hidden="true" className="h-7 w-px bg-border" />
+              <div aria-hidden="true" className="h-7 w-px bg-fresh/20" />
               <div>
-                <dt className="text-xs uppercase tracking-wider text-muted">
-                  Kitchen
-                </dt>
-                <dd className="mt-0.5 font-[family-name:var(--font-display)] text-base text-foreground">
-                  Made to order
-                </dd>
+                  <dt className="text-xs uppercase tracking-wider text-fresh/85">
+                    Kitchen
+                  </dt>
+                  <dd className="mt-0.5 font-[family-name:var(--font-display)] text-base text-foreground">
+                    Made to order
+                  </dd>
               </div>
             </motion.dl>
           </motion.div>
@@ -291,7 +291,7 @@ export function Hero() {
                     ? undefined
                     : { x: ringPX, y: ringPY }
                 }
-                  className={`flex h-64 w-64 items-center justify-center rounded-full border bg-gradient-to-b from-surface/80 via-surface-muted/40 to-accent/[0.06] transition-[border-color,box-shadow] duration-300 sm:h-80 sm:w-80 lg:h-[26rem] lg:w-[26rem] ${haloHovered
+                className={`flex h-64 w-64 items-center justify-center rounded-full border bg-gradient-to-b from-surface/80 via-surface-muted/40 to-accent/[0.06] transition-[border-color,box-shadow] duration-300 sm:h-80 sm:w-80 lg:h-[26rem] lg:w-[26rem] ${haloHovered
                   ? "border-accent/45 shadow-[0_28px_80px_-20px_rgba(196,43,35,0.28)]"
                   : "border-border/90 shadow-[0_24px_70px_-24px_rgba(28,20,16,0.14)]"
                   }`}
