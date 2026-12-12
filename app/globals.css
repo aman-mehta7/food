@@ -31,3 +31,17 @@ body {
   color: var(--foreground);
   font-family: var(--font-body), Georgia, serif;
 }
+
+@keyframes snake-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-snake-marquee {
+  animation: snake-marquee 28s linear infinite;
+  will-change: transform;
+}
