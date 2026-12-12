@@ -11,7 +11,7 @@ export default function HomePage() {
       <Hero />
       <WavyBanner />
 
-      <div className="mx-auto max-w-6xl px-6 pt-6 pb-16 sm:pt-8">
+      <div className="mx-auto max-w-6xl px-6 pt-0 pb-16 sm:pt-2">
         <section>
           <h2 className="font-[family-name:var(--font-display)] text-2xl text-foreground">
             Featured
