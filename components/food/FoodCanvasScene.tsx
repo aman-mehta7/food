@@ -1,11 +1,18 @@
 "use client";
 
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { Canvas } from "@react-three/fiber";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+} from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import type { MotionValue } from "motion/react";
 import {
   AdaptiveDpr,
   AdaptiveEvents,
-  Center,
   ContactShadows,
   OrbitControls,
   useAnimations,
@@ -20,9 +27,16 @@ useGLTF.setDecoderPath(DRACO_PATH);
 /** Target height of the burger in scene units. */
 const BURGER_TARGET_SIZE = 1.6;
 const SYNCED_CLIP_NAME = "burgerSynced";
+/** Play only the first half of the hover animation so layers stay tightly framed. */
+const ANIMATION_MAX_PROGRESS = 0.5;
 
 type FoodCanvasSceneProps = {
   className?: string;
+  hovered?: boolean;
+  scrollProgress?: MotionValue<number>;
+  pointerX?: MotionValue<number>;
+  pointerY?: MotionValue<number>;
+  reducedMotion?: boolean;
 };
 
 /**
@@ -52,9 +66,12 @@ function createSyncedClip(clips: THREE.AnimationClip[]) {
   return new THREE.AnimationClip(SYNCED_CLIP_NAME, targetDuration, tracks);
 }
 
-function BurgerModel() {
+function BurgerModel({ hovered = false }: { hovered?: boolean }) {
   const group = useRef<THREE.Group>(null);
-  const hovered = useRef(false);
+  const offsetGroup = useRef<THREE.Group>(null);
+  const activeHoverRef = useRef(hovered);
+  const haloHoveredRef = useRef(hovered);
+  const meshHoveredRef = useRef(false);
   const actionRef = useRef<THREE.AnimationAction | null>(null);
   const { scene, animations } = useGLTF(BURGER_MODEL, true);
   const syncedClips = useMemo(() => {
@@ -64,14 +81,29 @@ function BurgerModel() {
   const { actions } = useAnimations(syncedClips, group);
 
   useLayoutEffect(() => {
+    const offset = offsetGroup.current;
+    const root = group.current;
+    if (!offset || !root) return;
+
+    offset.position.set(0, 0, 0);
+    offset.scale.set(1, 1, 1);
+    scene.position.set(0, 0, 0);
     scene.scale.set(1, 1, 1);
-    scene.updateMatrixWorld(true);
+    root.updateMatrixWorld(true);
 
     const box = new THREE.Box3().setFromObject(scene);
     const size = new THREE.Vector3();
     box.getSize(size);
     const longest = Math.max(size.x, size.y, size.z) || 1;
-    scene.scale.setScalar(BURGER_TARGET_SIZE / longest);
+    offset.scale.setScalar(BURGER_TARGET_SIZE / longest);
+    root.updateMatrixWorld(true);
+
+    // Center after scaling so the geometric center matches (0, 0, 0).
+    const scaledBox = new THREE.Box3().setFromObject(scene);
+    const center = new THREE.Vector3();
+    scaledBox.getCenter(center);
+    root.worldToLocal(center);
+    offset.position.set(-center.x, -center.y, -center.z);
 
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
@@ -110,7 +142,7 @@ function BurgerModel() {
       }
 
       // Hovered: hold the final pose.
-      if (hovered.current) {
+      if (activeHoverRef.current) {
         action.paused = true;
       }
     };
@@ -118,24 +150,52 @@ function BurgerModel() {
     const mixer = action.getMixer();
     mixer.addEventListener("finished", onFinished);
 
+    if (activeHoverRef.current) {
+      action.paused = false;
+      action.timeScale = 1;
+      action.play();
+    }
+
     return () => {
       mixer.removeEventListener("finished", onFinished);
       action.stop();
       actionRef.current = null;
+      document.body.style.cursor = "auto";
     };
   }, [actions]);
 
-  const playForward = () => {
+  useFrame(() => {
+    const action = actionRef.current;
+    if (!action || action.paused) return;
+
+    const halfDuration = action.getClip().duration * ANIMATION_MAX_PROGRESS;
+    if (action.timeScale > 0 && action.time >= halfDuration) {
+      action.time = halfDuration;
+      action.paused = true;
+    } else if (action.timeScale < 0 && action.time <= 0) {
+      action.time = 0;
+      action.timeScale = 1;
+      action.paused = true;
+    }
+  });
+
+  const playForward = useCallback(() => {
     const action = actionRef.current;
     if (!action) return;
+    const halfDuration = action.getClip().duration * ANIMATION_MAX_PROGRESS;
+    if (action.time >= halfDuration) {
+      action.time = halfDuration;
+      action.paused = true;
+      return;
+    }
     action.paused = false;
     action.timeScale = 1;
     action.setLoop(THREE.LoopOnce, 1);
     action.clampWhenFinished = true;
     action.play();
-  };
+  }, []);
 
-  const playReverse = () => {
+  const playReverse = useCallback(() => {
     const action = actionRef.current;
     if (!action) return;
     action.paused = false;
@@ -143,29 +203,45 @@ function BurgerModel() {
     action.setLoop(THREE.LoopOnce, 1);
     action.clampWhenFinished = true;
     action.play();
-  };
+  }, []);
+
+  const syncHoverState = useCallback(
+    (isHaloHovered: boolean, isMeshHovered: boolean) => {
+      const nextActive = isHaloHovered || isMeshHovered;
+      if (nextActive === activeHoverRef.current) return;
+      activeHoverRef.current = nextActive;
+      document.body.style.cursor = nextActive ? "pointer" : "auto";
+      if (nextActive) {
+        playForward();
+      } else {
+        playReverse();
+      }
+    },
+    [playForward, playReverse],
+  );
+
+  useEffect(() => {
+    haloHoveredRef.current = hovered;
+    syncHoverState(hovered, meshHoveredRef.current);
+  }, [hovered, syncHoverState]);
 
   return (
     <group
       ref={group}
       onPointerOver={(event) => {
         event.stopPropagation();
-        if (hovered.current) return;
-        hovered.current = true;
-        document.body.style.cursor = "pointer";
-        playForward();
+        meshHoveredRef.current = true;
+        syncHoverState(haloHoveredRef.current, true);
       }}
       onPointerOut={(event) => {
         event.stopPropagation();
-        if (!hovered.current) return;
-        hovered.current = false;
-        document.body.style.cursor = "auto";
-        playReverse();
+        meshHoveredRef.current = false;
+        syncHoverState(haloHoveredRef.current, false);
       }}
     >
-      <Center>
+      <group ref={offsetGroup}>
         <primitive object={scene} />
-      </Center>
+      </group>
     </group>
   );
 }
@@ -204,28 +280,109 @@ function SceneControls() {
     <OrbitControls
       makeDefault
       enablePan={false}
+      enableZoom={false}
       enableDamping
       dampingFactor={0.06}
       rotateSpeed={0.7}
-      zoomSpeed={0.65}
       autoRotate
       autoRotateSpeed={0.55}
       minPolarAngle={Math.PI / 3.2}
       maxPolarAngle={Math.PI / 1.75}
-      minDistance={2.2}
+      minDistance={2.4}
       maxDistance={5.5}
-      target={[0, 0.2, 0]}
+      target={[0, 0, 0]}
     />
   );
 }
 
-export function FoodCanvasScene({ className }: FoodCanvasSceneProps) {
+type ParallaxStageProps = {
+  hovered?: boolean;
+  scrollProgress?: MotionValue<number>;
+  pointerX?: MotionValue<number>;
+  pointerY?: MotionValue<number>;
+  reducedMotion?: boolean;
+};
+
+/** Drives smooth 3D scroll and pointer parallax without conflicting with OrbitControls. */
+function ParallaxStage({
+  hovered,
+  scrollProgress,
+  pointerX,
+  pointerY,
+  reducedMotion = false,
+}: ParallaxStageProps) {
+  const stageRef = useRef<THREE.Group>(null);
+  const shadowRef = useRef<THREE.Group>(null);
+
+  useFrame((_, delta) => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const dt = Math.min(delta, 0.05);
+    const scroll = reducedMotion ? 0 : (scrollProgress?.get() ?? 0);
+    const px = reducedMotion ? 0 : (pointerX?.get() ?? 0);
+    const py = reducedMotion ? 0 : (pointerY?.get() ?? 0);
+
+    const targetX = px * 0.12;
+    const targetY = scroll * 0.26 - py * 0.06;
+    const targetZ = -scroll * 0.18;
+
+    const targetRotX = py * 0.12 + scroll * 0.14;
+    const targetRotY = px * 0.24 + scroll * 0.55;
+    const targetRotZ = -px * 0.04;
+
+    stage.position.x = THREE.MathUtils.damp(stage.position.x, targetX, 6, dt);
+    stage.position.y = THREE.MathUtils.damp(stage.position.y, targetY, 6, dt);
+    stage.position.z = THREE.MathUtils.damp(stage.position.z, targetZ, 6, dt);
+
+    stage.rotation.x = THREE.MathUtils.damp(stage.rotation.x, targetRotX, 6, dt);
+    stage.rotation.y = THREE.MathUtils.damp(stage.rotation.y, targetRotY, 6, dt);
+    stage.rotation.z = THREE.MathUtils.damp(stage.rotation.z, targetRotZ, 6, dt);
+
+    if (shadowRef.current) {
+      shadowRef.current.position.x = stage.position.x;
+      shadowRef.current.position.z = stage.position.z;
+    }
+  });
+
+  return (
+    <>
+      <group ref={stageRef} position={[0, 0, 0]}>
+        <Suspense fallback={null}>
+          <BurgerModel hovered={hovered} />
+        </Suspense>
+      </group>
+
+      <group ref={shadowRef}>
+        <ContactShadows
+          position={[0, -0.82, 0]}
+          opacity={0.4}
+          scale={8}
+          blur={2.4}
+          far={4}
+          resolution={512}
+          color="#1c1410"
+          frames={1}
+        />
+      </group>
+    </>
+  );
+}
+
+export function FoodCanvasScene({
+  className,
+  hovered,
+  scrollProgress,
+  pointerX,
+  pointerY,
+  reducedMotion,
+}: FoodCanvasSceneProps) {
   return (
     <div className={className}>
       <Canvas
         shadows
         dpr={[1, 1.5]}
-        camera={{ position: [0, 1.15, 3.5], fov: 38, near: 0.1, far: 50 }}
+        camera={{ position: [0, 0.85, 3.75], fov: 38, near: 0.1, far: 50 }}
         gl={{
           antialias: true,
           alpha: true,
@@ -238,28 +395,16 @@ export function FoodCanvasScene({ className }: FoodCanvasSceneProps) {
           gl.shadowMap.type = THREE.PCFSoftShadowMap;
         }}
       >
-        <color attach="background" args={["#f7f1e8"]} />
-        <fog attach="fog" args={["#f7f1e8", 8, 18]} />
-
         <AdaptiveDpr pixelated />
         <AdaptiveEvents />
         <SceneLights />
 
-        <Suspense fallback={null}>
-          <group position={[0, 0.15, 0]}>
-            <BurgerModel />
-          </group>
-        </Suspense>
-
-        <ContactShadows
-          position={[0, -0.7, 0]}
-          opacity={0.45}
-          scale={8}
-          blur={2.2}
-          far={4}
-          resolution={512}
-          color="#1c1410"
-          frames={1}
+        <ParallaxStage
+          hovered={hovered}
+          scrollProgress={scrollProgress}
+          pointerX={pointerX}
+          pointerY={pointerY}
+          reducedMotion={reducedMotion}
         />
 
         <SceneControls />
