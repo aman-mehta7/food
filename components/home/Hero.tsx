@@ -130,7 +130,7 @@ export function Hero() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 68% 48%, rgba(196, 92, 38, 0.14) 0%, rgba(239, 228, 214, 0.58) 34%, transparent 72%)",
+              "radial-gradient(circle at 68% 48%, rgba(196, 43, 35, 0.13) 0%, rgba(239, 228, 214, 0.6) 36%, transparent 72%)",
             }}
           />
         </motion.div>
@@ -186,7 +186,7 @@ export function Hero() {
             >
               <Link
                 href="/menu"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-accent-foreground shadow-[0_12px_30px_-10px_rgba(196,92,38,0.55)] transition-all hover:opacity-95 active:scale-[0.99]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-accent-foreground shadow-[0_12px_30px_-10px_rgba(196,43,35,0.5)] transition-all hover:opacity-95 active:scale-[0.99]"
               >
                 <span>Order now</span>
                 <svg
@@ -249,105 +249,105 @@ export function Hero() {
           </motion.div>
 
           {/* Right: Open Studio 3D Showcase */}
-            <div
-              onPointerMove={(event) =>
-                updateHaloHover(event.clientX, event.clientY)
+          <div
+            onPointerMove={(event) =>
+              updateHaloHover(event.clientX, event.clientY)
+            }
+            onPointerLeave={clearHaloHover}
+            className="relative h-[360px] w-full sm:h-[460px] lg:col-span-7 lg:h-[580px]"
+          >
+            {/* Subtle oversized background editorial type */}
+            <motion.div
+              aria-hidden="true"
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: watermarkY, x: watermarkPX }
               }
-              onPointerLeave={clearHaloHover}
-              className="relative h-[360px] w-full sm:h-[460px] lg:col-span-7 lg:h-[580px]"
+              className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden"
             >
-              {/* Subtle oversized background editorial type */}
-              <motion.div
-                aria-hidden="true"
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: watermarkY, x: watermarkPX }
-                }
-                className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden"
+              <motion.span
+                style={prefersReducedMotion ? undefined : { y: watermarkPY }}
+                className="font-[family-name:var(--font-display)] text-[7rem] font-semibold tracking-tighter text-foreground/[0.035] sm:text-[10.5rem] lg:text-[13rem]"
               >
-                <motion.span
-                  style={prefersReducedMotion ? undefined : { y: watermarkPY }}
-                  className="font-[family-name:var(--font-display)] text-[7rem] font-semibold tracking-tighter text-foreground/[0.035] sm:text-[10.5rem] lg:text-[13rem]"
-                >
-                  BITE
-                </motion.span>
-              </motion.div>
+                BITE
+              </motion.span>
+            </motion.div>
 
-              {/* Studio pedestal halo ring */}
+            {/* Studio pedestal halo ring */}
+            <motion.div
+              aria-hidden="true"
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: ringY, scale: ringScale }
+              }
+              className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center"
+            >
               <motion.div
-                aria-hidden="true"
+                ref={haloRef}
                 style={
                   prefersReducedMotion
                     ? undefined
-                    : { y: ringY, scale: ringScale }
+                    : { x: ringPX, y: ringPY }
                 }
-                className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center"
+                  className={`flex h-64 w-64 items-center justify-center rounded-full border bg-gradient-to-b from-surface/80 via-surface-muted/40 to-accent/[0.06] transition-[border-color,box-shadow] duration-300 sm:h-80 sm:w-80 lg:h-[26rem] lg:w-[26rem] ${haloHovered
+                  ? "border-accent/45 shadow-[0_28px_80px_-20px_rgba(196,43,35,0.28)]"
+                  : "border-border/90 shadow-[0_24px_70px_-24px_rgba(28,20,16,0.14)]"
+                  }`}
               >
-                <motion.div
-                  ref={haloRef}
-                  style={
-                    prefersReducedMotion
-                      ? undefined
-                      : { x: ringPX, y: ringPY }
-                  }
-                  className={`flex h-64 w-64 items-center justify-center rounded-full border bg-gradient-to-b from-surface/75 to-surface-muted/35 transition-[border-color,box-shadow] duration-300 sm:h-80 sm:w-80 lg:h-[26rem] lg:w-[26rem] ${haloHovered
-                      ? "border-accent/45 shadow-[0_28px_80px_-20px_rgba(196,92,38,0.28)]"
-                      : "border-border/90 shadow-[0_24px_70px_-24px_rgba(28,20,16,0.14)]"
+                <div
+                  className={`h-[84%] w-[84%] rounded-full border transition-colors duration-300 ${haloHovered ? "border-accent/30" : "border-accent/15"
                     }`}
-                >
-                  <div
-                    className={`h-[84%] w-[84%] rounded-full border transition-colors duration-300 ${haloHovered ? "border-accent/30" : "border-accent/15"
-                      }`}
-                  />
-                </motion.div>
-              </motion.div>
-
-              {/* Top-right minimal dish spec pill */}
-              <motion.div
-                aria-hidden="true"
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : { y: captionY, x: captionPX }
-                }
-                className="pointer-events-none absolute top-2 right-0 z-20 hidden sm:block lg:top-6 lg:right-2"
-              >
-                <div className="rounded-2xl border border-border/90 bg-surface/85 px-4 py-2.5 shadow-sm backdrop-blur-md">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-                    01 · Chef&apos;s Signature
-                  </p>
-                  <p className="mt-0.5 font-[family-name:var(--font-display)] text-sm text-foreground">
-                    Double Smash · $12.50
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Interactive 3D Burger Canvas (top layer so animations never get covered) */}
-              <div className="relative z-30 h-full w-full">
-                <FoodCanvas
-                  className="h-full w-full"
-                  hovered={haloHovered}
-                  scrollProgress={smoothScroll}
-                  pointerX={smoothPointerX}
-                  pointerY={smoothPointerY}
-                  reducedMotion={Boolean(prefersReducedMotion)}
                 />
-              </div>
+              </motion.div>
+            </motion.div>
 
-              {/* Bottom interaction micro-hint */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-1 left-1/2 z-20 -translate-x-1/2 lg:bottom-3"
-              >
-                <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border/80 bg-surface/85 px-3.5 py-1 text-xs text-muted shadow-sm backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent/80" />
-                  Drag to rotate · Hover to unwrap
-                </span>
+            {/* Top-right minimal dish spec pill */}
+            <motion.div
+              aria-hidden="true"
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: captionY, x: captionPX }
+              }
+              className="pointer-events-none absolute top-2 right-0 z-20 hidden sm:block lg:top-6 lg:right-2"
+            >
+              <div className="rounded-2xl border border-border/90 bg-surface/85 px-4 py-2.5 shadow-sm backdrop-blur-md">
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+                  01 · Chef&apos;s Signature
+                </p>
+                <p className="mt-0.5 font-[family-name:var(--font-display)] text-sm text-foreground">
+                  Double Smash · $12.50
+                </p>
               </div>
+            </motion.div>
+
+            {/* Interactive 3D Burger Canvas (top layer so animations never get covered) */}
+            <div className="relative z-30 h-full w-full">
+              <FoodCanvas
+                className="h-full w-full"
+                hovered={haloHovered}
+                scrollProgress={smoothScroll}
+                pointerX={smoothPointerX}
+                pointerY={smoothPointerY}
+                reducedMotion={Boolean(prefersReducedMotion)}
+              />
+            </div>
+
+            {/* Bottom interaction micro-hint */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1 left-1/2 z-20 -translate-x-1/2 lg:bottom-3"
+            >
+              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border/80 bg-surface/85 px-3.5 py-1 text-xs text-muted shadow-sm backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent/80" />
+                Drag to rotate · Hover to unwrap
+              </span>
             </div>
           </div>
         </div>
+      </div>
     </section>
   );
 }
