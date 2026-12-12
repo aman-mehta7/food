@@ -18,7 +18,7 @@ const categoryOrder: Category[] = [
 
 export default function MenuPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <div className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="font-[family-name:var(--font-display)] text-4xl tracking-tight text-foreground">
         Menu
       </h1>
@@ -32,11 +32,11 @@ export default function MenuPage() {
           if (items.length === 0) return null;
 
           return (
-            <section key={category}>
+            <section key={category} id={category} className="scroll-mt-24">
               <h2 className="font-[family-name:var(--font-display)] text-2xl capitalize text-foreground">
                 {category}
               </h2>
-              <div className="mt-4">
+              <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {items.map((item) => (
                   <FoodCard key={item.id} item={item} />
                 ))}

@@ -2,12 +2,35 @@ import type { FoodItem } from "@/lib/types";
 
 export const menuItems: FoodItem[] = [
   {
+    id: "cheese-burger",
+    name: "Cheese Burger",
+    description: "Seared beef patty, double aged cheddar, crisp lettuce, and ketchup glaze.",
+    price: 10.5,
+    category: "burgers",
+    featured: true,
+  },
+  {
     id: "smash-burger",
     name: "Smash Burger",
     description: "Double smash patty, cheddar, pickles, and house sauce.",
     price: 12.5,
     category: "burgers",
     featured: true,
+  },
+  {
+    id: "double-burger",
+    name: "Double Cheese Burger",
+    description: "Two juicy patties, double sharp cheddar, grilled onions, and smoky sauce.",
+    price: 14.5,
+    category: "burgers",
+    featured: true,
+  },
+  {
+    id: "double-bacon",
+    name: "Double Bacon Stack",
+    description: "Double crispy-edge patties, smoked bacon, pickles, and tangy mustard.",
+    price: 15.5,
+    category: "burgers",
   },
   {
     id: "crispy-chicken",
@@ -52,6 +75,7 @@ export const menuItems: FoodItem[] = [
     description: "Hand-cut fries, parmesan, and truffle salt.",
     price: 6.5,
     category: "sides",
+    featured: true,
   },
   {
     id: "garlic-knots",
@@ -73,6 +97,7 @@ export const menuItems: FoodItem[] = [
     description: "Ceremonial matcha over oat milk.",
     price: 5.0,
     category: "drinks",
+    featured: true,
   },
   {
     id: "molten-cookie",
