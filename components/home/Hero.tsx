@@ -103,7 +103,6 @@ export function Hero() {
   const watermarkY = useTransform(smoothScroll, [0, 1], [0, -88]);
   const ringY = useTransform(smoothScroll, [0, 1], [0, -40]);
   const ringScale = useTransform(smoothScroll, [0, 1], [1, 1.07]);
-  const captionY = useTransform(smoothScroll, [0, 1], [0, -56]);
 
   // Pointer parallax transforms
   const glowPX = useTransform(smoothPointerX, [-1, 1], [-16, 16]);
@@ -112,7 +111,6 @@ export function Hero() {
   const watermarkPY = useTransform(smoothPointerY, [-1, 1], [-14, 14]);
   const ringPX = useTransform(smoothPointerX, [-1, 1], [-10, 10]);
   const ringPY = useTransform(smoothPointerY, [-1, 1], [-8, 8]);
-  const captionPX = useTransform(smoothPointerX, [-1, 1], [12, -12]);
 
   return (
     <section
@@ -319,26 +317,6 @@ export function Hero() {
               </motion.div>
             </motion.div>
 
-            {/* Top-right minimal dish spec pill */}
-            <motion.div
-              aria-hidden="true"
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { y: captionY, x: captionPX }
-              }
-              className="pointer-events-none absolute top-2 right-0 z-20 hidden sm:block lg:top-6 lg:right-2"
-            >
-              <div className="rounded-2xl border border-accent/25 bg-surface/85 px-4 py-2.5 shadow-sm backdrop-blur-md">
-                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-                  01 · Chef&apos;s Signature
-                </p>
-                <p className="mt-0.5 font-[family-name:var(--font-display)] text-sm text-foreground">
-                  Double Smash · $12.50
-                </p>
-              </div>
-            </motion.div>
-
             {/* Interactive 3D Burger Canvas (top layer so animations never get covered) */}
             <div className="relative z-30 h-full w-full">
               <FoodCanvas
@@ -349,17 +327,6 @@ export function Hero() {
                 pointerY={smoothPointerY}
                 reducedMotion={Boolean(prefersReducedMotion)}
               />
-            </div>
-
-            {/* Bottom interaction micro-hint */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-1 left-1/2 z-20 -translate-x-1/2 lg:bottom-3"
-            >
-              <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-accent/25 bg-surface/85 px-3.5 py-1 text-xs text-muted shadow-sm backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent/80" />
-                Drag to rotate · Hover to unwrap
-              </span>
             </div>
           </div>
         </div>

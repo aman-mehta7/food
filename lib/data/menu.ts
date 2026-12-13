@@ -7,6 +7,7 @@ export const menuItems: FoodItem[] = [
     description: "Seared beef patty, double aged cheddar, crisp lettuce, and ketchup glaze.",
     price: 10.5,
     category: "burgers",
+    image: "/images/food/cheese-burger.jpg",
     featured: true,
   },
   {
@@ -15,6 +16,7 @@ export const menuItems: FoodItem[] = [
     description: "Double smash patty, cheddar, pickles, and house sauce.",
     price: 12.5,
     category: "burgers",
+    image: "/images/food/smash-burger.jpg",
     featured: true,
   },
   {
@@ -38,6 +40,7 @@ export const menuItems: FoodItem[] = [
     description: "Buttermilk fried chicken, slaw, and hot honey.",
     price: 13.0,
     category: "burgers",
+    image: "/images/food/crispy-chicken.jpg",
   },
   {
     id: "margherita",
@@ -45,6 +48,7 @@ export const menuItems: FoodItem[] = [
     description: "San Marzano tomato, fresh mozzarella, and basil.",
     price: 14.5,
     category: "pizza",
+    image: "/images/food/margherita.jpg",
     featured: true,
   },
   {
@@ -53,6 +57,7 @@ export const menuItems: FoodItem[] = [
     description: "Crisp pepperoni, mozzarella, and chili oil drizzle.",
     price: 15.5,
     category: "pizza",
+    image: "/images/food/pepperoni.jpg",
   },
   {
     id: "grain-bowl",
@@ -60,6 +65,7 @@ export const menuItems: FoodItem[] = [
     description: "Farro, roasted vegetables, avocado, and tahini.",
     price: 13.5,
     category: "bowls",
+    image: "/images/food/grain-bowl.jpg",
     featured: true,
   },
   {
@@ -75,6 +81,7 @@ export const menuItems: FoodItem[] = [
     description: "Hand-cut fries, parmesan, and truffle salt.",
     price: 6.5,
     category: "sides",
+    image: "/images/food/truffle-fries.jpg",
     featured: true,
   },
   {
@@ -83,6 +90,7 @@ export const menuItems: FoodItem[] = [
     description: "Soft knots brushed with garlic butter.",
     price: 5.5,
     category: "sides",
+    image: "/images/food/garlic-knots.jpg",
   },
   {
     id: "citrus-soda",
@@ -90,6 +98,7 @@ export const menuItems: FoodItem[] = [
     description: "House sparkling citrus with mint.",
     price: 3.5,
     category: "drinks",
+    image: "/images/food/citrus-soda.jpg",
   },
   {
     id: "iced-matcha",
@@ -97,6 +106,7 @@ export const menuItems: FoodItem[] = [
     description: "Ceremonial matcha over oat milk.",
     price: 5.0,
     category: "drinks",
+    image: "/images/food/iced-matcha.jpg",
     featured: true,
   },
   {
@@ -105,6 +115,7 @@ export const menuItems: FoodItem[] = [
     description: "Warm chocolate cookie with sea salt.",
     price: 7.0,
     category: "desserts",
+    image: "/images/food/molten-cookie.jpg",
     featured: true,
   },
   {
@@ -113,6 +124,7 @@ export const menuItems: FoodItem[] = [
     description: "Burnt top, creamy center, berry coulis.",
     price: 8.0,
     category: "desserts",
+    image: "/images/food/basque-cheesecake.jpg",
   },
 ];
 

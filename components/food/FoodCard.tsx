@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useEffect, useId, useRef, useState } from "react";
 import { useCart } from "@/lib/cart/store";
 import { FoodArtwork } from "@/components/food/FoodArtwork";
 import type { FoodItem } from "@/lib/types";
@@ -9,11 +10,14 @@ type FoodCardProps = {
   item: FoodItem;
 };
 
-/** Clean, modern vertical e-commerce product card. */
+/** Capsule-shaped burger-halo product card with real photography, curved typography, and capsule-aligned button. */
 export function FoodCard({ item }: FoodCardProps) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const uid = useId().replace(/:/g, "");
+  const topArcId = `${uid}-top-arc`;
+  const titleArcId = `${uid}-title-arc`;
 
   useEffect(() => {
     return () => {
@@ -33,54 +37,128 @@ export function FoodCard({ item }: FoodCardProps) {
   };
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[0_16px_36px_-22px_rgba(28,20,16,0.18)]">
-      {/* Product visual frame */}
-      <div className="relative flex h-44 items-center justify-center border-b border-border/70 bg-surface-muted/45 p-6">
-        <span className="absolute top-3.5 left-4 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+    <article className="group relative mx-auto flex h-full w-full max-w-[300px] flex-col items-center justify-between overflow-hidden rounded-full border border-accent/35 bg-gradient-to-b from-surface/95 via-surface-muted/45 to-accent/[0.08] px-3 pt-3 pb-6 text-center shadow-[0_18px_45px_-20px_rgba(196,43,35,0.24)] transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/65 hover:shadow-[0_26px_65px_-18px_rgba(196,43,35,0.36)] sm:max-w-none">
+      {/* Concentric inner capsule border */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-2.5 rounded-full border border-accent/20 transition-colors duration-300 group-hover:border-accent/40"
+      />
+
+      {/* Top curved category & popular text following the capsule dome */}
+      <div className="relative z-10 w-full px-1 pt-0.5">
+        <svg
+          viewBox="0 0 220 62"
+          className="mx-auto w-full max-w-[220px] overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <path id={topArcId} d="M 24,58 A 104,104 0 0,1 196,58" />
+          </defs>
+          <text
+            fill="currentColor"
+            className="fill-muted text-[10px] font-semibold uppercase tracking-[0.2em]"
+          >
+            <textPath href={`#${topArcId}`} startOffset="50%" textAnchor="middle">
+              {item.category}
+              {item.featured ? "  •  POPULAR" : ""}
+            </textPath>
+          </text>
+        </svg>
+        <span className="sr-only">
           {item.category}
+          {item.featured ? " — Popular" : ""}
         </span>
-
-        {item.featured && (
-          <span className="absolute top-3 right-3.5 rounded-full bg-accent/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-accent">
-            Popular
-          </span>
-        )}
-
-        <div className="transition-transform duration-300 ease-out group-hover:scale-105">
-          <FoodArtwork
-            category={item.category}
-            variant={item.id}
-            className="h-24 w-24"
-          />
-        </div>
       </div>
 
-      {/* Product details & action */}
-      <div className="flex flex-1 flex-col justify-between gap-5 p-5">
-        <div>
-          <div className="flex items-baseline justify-between gap-3">
-            <h3 className="font-[family-name:var(--font-display)] text-lg leading-snug tracking-tight text-foreground">
-              {item.name}
-            </h3>
-            <p className="shrink-0 font-[family-name:var(--font-display)] text-base font-medium text-foreground">
-              ${item.price.toFixed(2)}
-            </p>
+      {/* Circular burger-style studio pedestal halo with real food photography */}
+      <div className="relative z-10 -mt-5 mb-3 flex items-center justify-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-4 rounded-full opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(196,43,35,0.12) 0%, rgba(239,228,214,0.45) 48%, transparent 72%)",
+          }}
+        />
+
+        <div className="relative flex h-36 w-36 items-center justify-center rounded-full border border-accent/35 bg-gradient-to-b from-surface/90 via-surface-muted/45 to-accent/[0.08] p-2 shadow-[0_18px_45px_-18px_rgba(196,43,35,0.24)] transition-all duration-300 group-hover:scale-[1.03] group-hover:border-accent/65 group-hover:shadow-[0_22px_55px_-16px_rgba(196,43,35,0.36)] sm:h-40 sm:w-40">
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-accent/25 bg-surface transition-colors duration-300 group-hover:border-accent/45">
+            {item.image ? (
+              <Image
+                src={item.image}
+                alt={item.name}
+                fill
+                sizes="(max-width: 640px) 144px, 160px"
+                className="object-cover transition-transform duration-300 ease-out group-hover:scale-110"
+              />
+            ) : (
+              <div className="transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-110">
+                <FoodArtwork
+                  category={item.category}
+                  variant={item.id}
+                  className="h-20 w-20 drop-shadow-[0_10px_12px_rgba(28,20,16,0.12)] sm:h-24 sm:w-24"
+                />
+              </div>
+            )}
           </div>
-          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">
-            {item.description}
-          </p>
         </div>
 
+        {/* Floating circular price seal */}
+        <p className="absolute -bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full border border-accent/30 bg-surface px-3.5 py-0.5 font-[family-name:var(--font-display)] text-sm font-medium text-foreground shadow-[0_6px_18px_-6px_rgba(28,20,16,0.18)] transition-colors duration-300 group-hover:border-accent/55">
+          ${item.price.toFixed(2)}
+        </p>
+      </div>
+
+      {/* Curved dish title & centered description */}
+      <div className="relative z-10 mt-1 flex w-full flex-1 flex-col items-center justify-center px-3">
+        <h3 className="w-full">
+          <span className="sr-only">{item.name}</span>
+          <svg
+            viewBox="0 0 220 44"
+            className="mx-auto w-full max-w-[220px] overflow-visible"
+            aria-hidden="true"
+          >
+            <defs>
+              <path id={titleArcId} d="M 8,20 A 260,260 0 0,0 212,20" />
+            </defs>
+            <text
+              fill="currentColor"
+              style={{ fontFamily: "var(--font-display)" }}
+              className="fill-foreground text-[16px] font-medium tracking-tight"
+            >
+              <textPath
+                href={`#${titleArcId}`}
+                startOffset="50%"
+                textAnchor="middle"
+              >
+                {item.name}
+              </textPath>
+            </text>
+          </svg>
+        </h3>
+        <p className="mt-0.5 line-clamp-2 px-2 text-xs leading-relaxed text-muted">
+          {item.description}
+        </p>
+      </div>
+
+      {/* Bottom capsule-aligned pill button */}
+      <div className="relative z-10 mt-3 flex w-full justify-center">
         <button
           type="button"
           onClick={handleAdd}
-          className={`w-full cursor-pointer rounded-full py-2.5 text-xs font-medium tracking-wide transition-colors active:scale-[0.99] ${
+          className={`inline-flex w-[76%] cursor-pointer items-center justify-center gap-2 rounded-t-2xl rounded-b-[3rem] px-5 py-2.5 text-xs font-semibold tracking-wide transition-all active:scale-[0.98] ${
             added
-              ? "bg-fresh text-accent-foreground"
-              : "bg-foreground text-background hover:bg-accent hover:text-accent-foreground"
+              ? "bg-fresh text-accent-foreground shadow-[0_10px_24px_-10px_rgba(47,111,68,0.55)]"
+              : "bg-foreground text-background shadow-[0_10px_24px_-12px_rgba(28,20,16,0.55)] hover:bg-accent hover:text-accent-foreground hover:shadow-[0_12px_28px_-10px_rgba(196,43,35,0.5)]"
           }`}
         >
-          {added ? "Added to cart ✓" : "Add to cart"}
+          <span>{added ? "Added to cart" : "Add to cart"}</span>
+          <span
+            aria-hidden="true"
+            className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-current/15 text-[11px] leading-none"
+          >
+            {added ? "✓" : "+"}
+          </span>
         </button>
       </div>
     </article>
