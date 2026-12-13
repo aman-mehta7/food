@@ -1,15 +1,71 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7f1e8;
-  --foreground: #1c1410;
-  --surface: #fff8f0;
-  --surface-muted: #efe4d6;
-  --accent: #c42b23;
-  --accent-foreground: #fff8f0;
-  --fresh: #2f6f44;
-  --muted: #6b5a4c;
-  --border: #e2d3c2;
+  color-scheme: light;
+  --background: #faf6f1;
+  --foreground: #140f10;
+  --surface: #ffffff;
+  --surface-muted: #f2eae1;
+  --accent: #d92620;
+  --accent-foreground: #fff9f7;
+  --fresh: #d92620;
+  --muted: #665855;
+  --border: #e6d8cf;
+
+  --card-from: #ffffff;
+  --card-via: #fcf8f4;
+  --card-to: #f7ece8;
+  --halo-from: #ffffff;
+  --halo-via: #f5ebe3;
+  --halo-ring-bg: #fffaf6;
+  --seal-bg: #ffffff;
+  --loader-bg: rgba(250, 246, 241, 0.92);
+  --loader-bg-mid: rgba(250, 246, 241, 0.5);
+  --hero-glow-1: rgba(217, 38, 32, 0.1);
+  --hero-glow-2: rgba(217, 38, 32, 0.14);
+  --hero-glow-mid: rgba(242, 234, 225, 0.65);
+  --hero-vignette: rgba(217, 38, 32, 0.1);
+  --banner-glow: linear-gradient(90deg, rgba(217, 38, 32, 0.34) 0%, rgba(185, 28, 28, 0.24) 28%, rgba(255, 248, 240, 0.45) 50%, rgba(185, 28, 28, 0.24) 72%, rgba(217, 38, 32, 0.34) 100%);
+  --banner-tile-bg: #fff8f0;
+  --banner-tile-border: #e2d3c2;
+  --banner-dark-1: #2b2325;
+  --banner-dark-2: #1a1517;
+  --banner-dark-3: #0e0b0c;
+  --banner-rail-mid: #d8c7bc;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #080708;
+  --foreground: #faf5f2;
+  --surface: #121011;
+  --surface-muted: #1b1416;
+  --accent: #e12d24;
+  --accent-foreground: #fff8f5;
+  --fresh: #ef4444;
+  --muted: #a69792;
+  --border: #2c1d20;
+
+  --card-from: #161213;
+  --card-via: #100d0e;
+  --card-to: #1e0b0d;
+  --halo-from: #1a1416;
+  --halo-via: #130f10;
+  --halo-ring-bg: #141011;
+  --seal-bg: #120f10;
+  --loader-bg: rgba(8, 7, 8, 0.92);
+  --loader-bg-mid: rgba(8, 7, 8, 0.5);
+  --hero-glow-1: rgba(225, 45, 36, 0.16);
+  --hero-glow-2: rgba(225, 45, 36, 0.24);
+  --hero-glow-mid: rgba(127, 29, 29, 0.14);
+  --hero-vignette: rgba(225, 45, 36, 0.18);
+  --banner-glow: linear-gradient(90deg, rgba(225, 45, 36, 0.5) 0%, rgba(185, 28, 28, 0.36) 28%, rgba(28, 18, 20, 0.5) 50%, rgba(185, 28, 28, 0.36) 72%, rgba(225, 45, 36, 0.5) 100%);
+  --banner-tile-bg: #141112;
+  --banner-tile-border: #3b2325;
+  --banner-dark-1: #272022;
+  --banner-dark-2: #151113;
+  --banner-dark-3: #090708;
+  --banner-rail-mid: #3a2326;
 }
 
 @theme inline {
@@ -29,7 +85,8 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), Georgia, serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 @keyframes snake-marquee {

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "motion/react";
 import { FoodCanvas } from "@/components/food/FoodCanvas";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -20,6 +21,9 @@ export function Hero() {
   const haloHoveredRef = useRef(false);
   const [haloHovered, setHaloHovered] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const uid = useId().replace(/:/g, "");
+  const haloTextArcId = `${uid}-halo-welcome`;
+  const haloBottomArcId = `${uid}-halo-tagline`;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -103,6 +107,7 @@ export function Hero() {
   const watermarkY = useTransform(smoothScroll, [0, 1], [0, -88]);
   const ringY = useTransform(smoothScroll, [0, 1], [0, -40]);
   const ringScale = useTransform(smoothScroll, [0, 1], [1, 1.07]);
+  const toggleY = useTransform(smoothScroll, [0, 1], [0, -48]);
 
   // Pointer parallax transforms
   const glowPX = useTransform(smoothPointerX, [-1, 1], [-16, 16]);
@@ -111,6 +116,7 @@ export function Hero() {
   const watermarkPY = useTransform(smoothPointerY, [-1, 1], [-14, 14]);
   const ringPX = useTransform(smoothPointerX, [-1, 1], [-10, 10]);
   const ringPY = useTransform(smoothPointerY, [-1, 1], [-8, 8]);
+  const togglePX = useTransform(smoothPointerX, [-1, 1], [12, -12]);
 
   return (
     <section
@@ -122,7 +128,7 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
-          boxShadow: "inset 0 0 120px 12px rgba(196, 43, 35, 0.11)",
+          boxShadow: "inset 0 0 140px 16px var(--hero-vignette)",
         }}
       />
       {/* Ambient studio lighting */}
@@ -144,7 +150,7 @@ export function Hero() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 18% 46%, rgba(47, 111, 68, 0.12) 0%, transparent 52%), radial-gradient(circle at 68% 48%, rgba(196, 43, 35, 0.13) 0%, rgba(239, 228, 214, 0.6) 36%, transparent 72%)",
+                "radial-gradient(circle at 18% 46%, var(--hero-glow-1) 0%, transparent 52%), radial-gradient(circle at 68% 48%, var(--hero-glow-2) 0%, var(--hero-glow-mid) 38%, transparent 72%)",
             }}
           />
         </motion.div>
@@ -200,7 +206,7 @@ export function Hero() {
             >
               <Link
                 href="/menu"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-fresh px-7 py-3.5 text-sm font-medium text-accent-foreground shadow-[0_12px_30px_-10px_rgba(47,111,68,0.48)] transition-all hover:opacity-95 active:scale-[0.99]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-accent-foreground shadow-[0_12px_30px_-10px_rgba(225,45,36,0.55)] transition-all hover:opacity-95 active:scale-[0.99]"
               >
                 <span>Order now</span>
                 <svg
@@ -305,15 +311,96 @@ export function Hero() {
                     ? undefined
                     : { x: ringPX, y: ringPY }
                 }
-                className={`flex h-60 w-60 items-center justify-center rounded-full border bg-gradient-to-b from-surface/80 via-surface-muted/40 to-accent/[0.08] transition-[border-color,box-shadow] duration-300 sm:h-72 sm:w-72 lg:h-[23rem] lg:w-[23rem] xl:h-[25rem] xl:w-[25rem] ${haloHovered
+                className={`relative flex h-60 w-60 items-center justify-center rounded-full border bg-gradient-to-b from-surface/80 via-surface-muted/40 to-accent/[0.08] transition-[border-color,box-shadow] duration-300 sm:h-72 sm:w-72 lg:h-[23rem] lg:w-[23rem] xl:h-[25rem] xl:w-[25rem] ${haloHovered
                   ? "border-accent/65 shadow-[0_28px_85px_-18px_rgba(196,43,35,0.36)]"
                   : "border-accent/35 shadow-[0_24px_70px_-24px_rgba(196,43,35,0.22)]"
                   }`}
               >
+                {/* Curved welcome text arching above the halo */}
+                <svg
+                  viewBox="0 0 400 400"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] overflow-visible"
+                >
+                  <defs>
+                    <path
+                      id={haloTextArcId}
+                      d="M 51.4,75.3 A 194,194 0 0,1 348.6,75.3"
+                    />
+                    <path
+                      id={haloBottomArcId}
+                      d="M 16.9,285.4 A 202,202 0 0,0 383.1,285.4"
+                    />
+                  </defs>
+                  <text
+                    fill="currentColor"
+                    style={{
+                      fontFamily: "var(--font-drippy)",
+                      filter: "drop-shadow(0 2px 12px rgba(225, 45, 36, 0.34))",
+                    }}
+                    className="fill-foreground text-[15.5px] font-normal uppercase tracking-[0.16em] transition-colors duration-300 sm:text-[17.5px]"
+                  >
+                    <textPath
+                      href={`#${haloTextArcId}`}
+                      startOffset="50%"
+                      textAnchor="middle"
+                    >
+                      <tspan className="fill-accent">✦</tspan>
+                      {"  Welcome to "}
+                      <tspan className="fill-accent">Bite</tspan>
+                      {"  "}
+                      <tspan className="fill-accent">✦</tspan>
+                    </textPath>
+                  </text>
+                  <text
+                    fill="currentColor"
+                    style={{
+                      fontFamily: "var(--font-drippy)",
+                      filter: "drop-shadow(0 2px 10px rgba(225, 45, 36, 0.28))",
+                    }}
+                    className="fill-foreground/95 text-[13.5px] font-normal tracking-[0.08em] transition-colors duration-300 sm:text-[15px]"
+                  >
+                    <textPath
+                      href={`#${haloBottomArcId}`}
+                      startOffset="50%"
+                      textAnchor="middle"
+                    >
+                      {"Just one "}
+                      <tspan className="fill-accent">bite</tspan>
+                      {" to make your day"}
+                    </textPath>
+                  </text>
+                </svg>
+
                 <div
                   className={`h-[84%] w-[84%] rounded-full border transition-colors duration-300 ${haloHovered ? "border-accent/45" : "border-accent/25"
                     }`}
                 />
+              </motion.div>
+            </motion.div>
+
+            {/* Floating Sun/Moon theme toggle beside the burger model */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: toggleY, x: togglePX }
+              }
+              className="absolute top-2 right-2 z-40 sm:top-5 sm:right-3 lg:top-6 lg:right-4"
+            >
+              <motion.div
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { y: [0, -7, 0] }
+                }
+                transition={{
+                  duration: 3.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <ThemeToggle variant="orb" />
               </motion.div>
             </motion.div>
 

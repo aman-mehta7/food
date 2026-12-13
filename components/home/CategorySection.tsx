@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FoodArtwork } from "@/components/food/FoodArtwork";
 import { FoodCard } from "@/components/food/FoodCard";
@@ -27,6 +28,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 export function CategorySection() {
   const [activeCategory, setActiveCategory] = useState<Category>("burgers");
   const prefersReducedMotion = useReducedMotion();
+  const uid = useId().replace(/:/g, "");
 
   const activeItems = getItemsByCategory(activeCategory);
 
@@ -59,14 +61,16 @@ export function CategorySection() {
           </Link>
         </div>
 
-        {/* Simple, clean 6-category selector */}
+        {/* Image-only 6-category selector */}
         <div
           role="tablist"
           aria-label="Food categories"
-          className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+          className="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-6 sm:gap-5"
         >
           {CATEGORIES.map((category) => {
-            const count = getItemsByCategory(category.id).length;
+            const categoryItems = getItemsByCategory(category.id);
+            const count = categoryItems.length;
+            const categoryImage = categoryItems.find((item) => item.image)?.image;
             const isActive = activeCategory === category.id;
 
             return (
@@ -75,38 +79,78 @@ export function CategorySection() {
                 role="tab"
                 type="button"
                 aria-selected={isActive}
+                aria-label={`${category.label} (${count} ${count === 1 ? "item" : "items"})`}
+                title={category.label}
                 onClick={() => setActiveCategory(category.id)}
-                className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all ${
+                className={`group relative mx-auto aspect-square w-full max-w-[120px] cursor-pointer overflow-hidden rounded-full border-2 bg-surface transition-all duration-300 ${
                   isActive
-                    ? "border-foreground bg-foreground text-background shadow-sm"
-                    : "border-border bg-surface text-foreground hover:border-foreground/25"
+                    ? "scale-105 border-accent ring-4 ring-accent/25 shadow-[0_16px_38px_-10px_rgba(225,45,36,0.6)]"
+                    : "border-border opacity-80 hover:scale-105 hover:border-accent/60 hover:opacity-100 hover:shadow-[0_12px_28px_-10px_rgba(225,45,36,0.35)]"
                 }`}
               >
+                {categoryImage ? (
+                  <Image
+                    src={categoryImage}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 110px, 120px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-surface-muted/70">
+                    <FoodArtwork category={category.id} className="h-12 w-12" />
+                  </div>
+                )}
+
+                {/* Bottom gradient scrim + curved category label */}
                 <div
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                    isActive ? "bg-background/15" : "bg-surface-muted/60"
-                  }`}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black/80 via-black/35 to-transparent"
+                />
+                <svg
+                  viewBox="0 0 120 120"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  aria-hidden="true"
                 >
-                  <FoodArtwork category={category.id} className="h-6 w-6" />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-[family-name:var(--font-display)] text-sm leading-tight">
-                    {category.label}
-                  </p>
-                  <p
-                    className={`mt-0.5 text-[11px] ${
-                      isActive ? "text-background/75" : "text-muted"
-                    }`}
+                  <defs>
+                    <path
+                      id={`${uid}-cat-${category.id}`}
+                      d="M 20.2,83 A 46,46 0 0,0 99.8,83"
+                    />
+                  </defs>
+                  <text
+                    fill="#fff9f7"
+                    style={{
+                      fontSize: "9.5px",
+                      fontWeight: 600,
+                      letterSpacing: "0.18em",
+                      textTransform: "uppercase",
+                      textShadow: "0 1px 4px rgba(0, 0, 0, 0.9)",
+                    }}
                   >
-                    {count} {count === 1 ? "item" : "items"}
-                  </p>
-                </div>
+                    <textPath
+                      href={`#${uid}-cat-${category.id}`}
+                      startOffset="50%"
+                      textAnchor="middle"
+                    >
+                      {category.label}
+                    </textPath>
+                  </text>
+                </svg>
+
+                <span className="sr-only">{category.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Clean product grid directly below */}
+        {/* Red divider & generous breathing room between categories and products */}
+        <div
+          aria-hidden="true"
+          className="my-10 h-px w-full bg-gradient-to-r from-accent/15 via-accent/75 to-accent/15 sm:my-12"
+        />
+
+        {/* Clean product grid below */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -114,7 +158,7 @@ export function CategorySection() {
             animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
-            className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
           >
             {activeItems.map((item) => (
               <FoodCard key={item.id} item={item} />

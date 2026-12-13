@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart/store";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -30,29 +31,32 @@ export function Header() {
         >
           Bite
         </Link>
-        <nav className="flex items-center gap-6 text-sm">
-          {links.map((link) => {
-            const active = pathname === link.href;
-            const label =
-              link.href === "/cart" && itemCount > 0
-                ? `Cart (${itemCount})`
-                : link.label;
+        <div className="flex items-center gap-4 sm:gap-6">
+          <nav className="flex items-center gap-5 text-sm sm:gap-6">
+            {links.map((link) => {
+              const active = pathname === link.href;
+              const label =
+                link.href === "/cart" && itemCount > 0
+                  ? `Cart (${itemCount})`
+                  : link.label;
 
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={
-                  active
-                    ? "text-accent"
-                    : "text-muted transition-colors hover:text-foreground"
-                }
-              >
-                {label}
-              </Link>
-            );
-          })}
-        </nav>
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={
+                    active
+                      ? "text-accent"
+                      : "text-muted transition-colors hover:text-foreground"
+                  }
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

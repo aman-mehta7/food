@@ -459,13 +459,12 @@ export function WavyBanner() {
           }
           className="relative w-full origin-center"
         >
-          {/* Softly blurred red-to-green glow strip behind the zig-zag track */}
+          {/* Softly blurred theme-aware glow strip behind the zig-zag track */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[72px] -translate-y-1/2 blur-xl"
             style={{
-              background:
-                "linear-gradient(90deg, rgba(185, 28, 28, 0.55) 0%, rgba(220, 38, 38, 0.36) 28%, rgba(255, 248, 240, 0.25) 50%, rgba(22, 163, 74, 0.36) 72%, rgba(20, 83, 45, 0.55) 100%)",
+              background: "var(--banner-glow)",
             }}
           />
 
@@ -487,21 +486,21 @@ export function WavyBanner() {
               </linearGradient>
 
               <linearGradient id={greenFillId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1e8a47" />
-                <stop offset="52%" stopColor="#145c32" />
-                <stop offset="100%" stopColor="#0d3f22" />
+                <stop offset="0%" stopColor="var(--banner-dark-1)" />
+                <stop offset="52%" stopColor="var(--banner-dark-2)" />
+                <stop offset="100%" stopColor="var(--banner-dark-3)" />
               </linearGradient>
 
               <linearGradient id={glossFillId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#fff8f0" stopOpacity="0.46" />
-                <stop offset="45%" stopColor="#fff8f0" stopOpacity="0.12" />
+                <stop offset="0%" stopColor="#fff8f0" stopOpacity="0.32" />
+                <stop offset="45%" stopColor="#fff8f0" stopOpacity="0.08" />
                 <stop offset="100%" stopColor="#fff8f0" stopOpacity="0" />
               </linearGradient>
 
               <linearGradient id={trackLineGradId} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#b91c1c" />
-                <stop offset="48%" stopColor="#e2d3c2" />
-                <stop offset="100%" stopColor="#15803d" />
+                <stop offset="0%" stopColor="#e12d24" />
+                <stop offset="48%" stopColor="var(--banner-rail-mid)" />
+                <stop offset="100%" stopColor="#e12d24" />
               </linearGradient>
             </defs>
 
@@ -609,8 +608,8 @@ export function WavyBanner() {
                           y="-20"
                           width="40"
                           height="40"
-                          fill="#fff8f0"
-                          stroke={isSelected ? "#f3c452" : "#e2d3c2"}
+                          fill="var(--banner-tile-bg)"
+                          stroke={isSelected ? "#e12d24" : "var(--banner-tile-border)"}
                           strokeWidth={isSelected ? 2.4 : 1.6}
                         />
                         <g transform="scale(0.96)">

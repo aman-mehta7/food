@@ -10,7 +10,7 @@ type FoodCardProps = {
   item: FoodItem;
 };
 
-/** Capsule-shaped burger-halo product card with real photography, curved typography, and capsule-aligned button. */
+/** Capsule-shaped burger-halo product card with real photography, curved typography, and black-and-red styling. */
 export function FoodCard({ item }: FoodCardProps) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
@@ -37,11 +37,11 @@ export function FoodCard({ item }: FoodCardProps) {
   };
 
   return (
-    <article className="group relative mx-auto flex h-full w-full max-w-[300px] flex-col items-center justify-between overflow-hidden rounded-full border border-accent/35 bg-gradient-to-b from-surface/95 via-surface-muted/45 to-accent/[0.08] px-3 pt-3 pb-6 text-center shadow-[0_18px_45px_-20px_rgba(196,43,35,0.24)] transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/65 hover:shadow-[0_26px_65px_-18px_rgba(196,43,35,0.36)] sm:max-w-none">
+    <article className="group relative mx-auto flex h-full w-full max-w-[300px] flex-col items-center justify-between overflow-hidden rounded-full border border-accent/40 bg-gradient-to-b from-[var(--card-from)] via-[var(--card-via)] to-[var(--card-to)] px-3 pt-3 pb-6 text-center shadow-[0_18px_45px_-20px_rgba(225,45,36,0.28)] transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/80 hover:shadow-[0_26px_65px_-16px_rgba(225,45,36,0.45)] sm:max-w-none">
       {/* Concentric inner capsule border */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-2.5 rounded-full border border-accent/20 transition-colors duration-300 group-hover:border-accent/40"
+        className="pointer-events-none absolute inset-2.5 rounded-full border border-accent/25 transition-colors duration-300 group-hover:border-accent/50"
       />
 
       {/* Top curved category & popular text following the capsule dome */}
@@ -74,15 +74,15 @@ export function FoodCard({ item }: FoodCardProps) {
       <div className="relative z-10 -mt-5 mb-3 flex items-center justify-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-4 rounded-full opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute -inset-4 rounded-full opacity-80 transition-opacity duration-300 group-hover:opacity-100"
           style={{
             background:
-              "radial-gradient(circle, rgba(196,43,35,0.12) 0%, rgba(239,228,214,0.45) 48%, transparent 72%)",
+              "radial-gradient(circle, rgba(225,45,36,0.22) 0%, rgba(153,27,27,0.12) 48%, transparent 72%)",
           }}
         />
 
-        <div className="relative flex h-36 w-36 items-center justify-center rounded-full border border-accent/35 bg-gradient-to-b from-surface/90 via-surface-muted/45 to-accent/[0.08] p-2 shadow-[0_18px_45px_-18px_rgba(196,43,35,0.24)] transition-all duration-300 group-hover:scale-[1.03] group-hover:border-accent/65 group-hover:shadow-[0_22px_55px_-16px_rgba(196,43,35,0.36)] sm:h-40 sm:w-40">
-          <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-accent/25 bg-surface transition-colors duration-300 group-hover:border-accent/45">
+        <div className="relative flex h-36 w-36 items-center justify-center rounded-full border border-accent/45 bg-gradient-to-b from-[var(--halo-from)] via-[var(--halo-via)] to-accent/[0.16] p-2 shadow-[0_18px_45px_-18px_rgba(225,45,36,0.32)] transition-all duration-300 group-hover:scale-[1.03] group-hover:border-accent/80 group-hover:shadow-[0_22px_55px_-14px_rgba(225,45,36,0.48)] sm:h-40 sm:w-40">
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-accent/30 bg-[var(--halo-ring-bg)] transition-colors duration-300 group-hover:border-accent/60">
             {item.image ? (
               <Image
                 src={item.image}
@@ -96,7 +96,7 @@ export function FoodCard({ item }: FoodCardProps) {
                 <FoodArtwork
                   category={item.category}
                   variant={item.id}
-                  className="h-20 w-20 drop-shadow-[0_10px_12px_rgba(28,20,16,0.12)] sm:h-24 sm:w-24"
+                  className="h-20 w-20 drop-shadow-[0_10px_12px_rgba(0,0,0,0.45)] sm:h-24 sm:w-24"
                 />
               </div>
             )}
@@ -104,12 +104,12 @@ export function FoodCard({ item }: FoodCardProps) {
         </div>
 
         {/* Floating circular price seal */}
-        <p className="absolute -bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full border border-accent/30 bg-surface px-3.5 py-0.5 font-[family-name:var(--font-display)] text-sm font-medium text-foreground shadow-[0_6px_18px_-6px_rgba(28,20,16,0.18)] transition-colors duration-300 group-hover:border-accent/55">
+        <p className="absolute -bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full border border-accent/45 bg-[var(--seal-bg)] px-3.5 py-0.5 font-[family-name:var(--font-display)] text-sm font-medium text-foreground shadow-[0_8px_20px_-4px_rgba(225,45,36,0.35)] transition-colors duration-300 group-hover:border-accent/80">
           ${item.price.toFixed(2)}
         </p>
       </div>
 
-      {/* Curved dish title & centered description */}
+      {/* Curved dish title & opposite-curved description */}
       <div className="relative z-10 mt-1 flex w-full flex-1 flex-col items-center justify-center px-3">
         <h3 className="w-full">
           <span className="sr-only">{item.name}</span>
@@ -148,8 +148,8 @@ export function FoodCard({ item }: FoodCardProps) {
           onClick={handleAdd}
           className={`inline-flex w-[76%] cursor-pointer items-center justify-center gap-2 rounded-t-2xl rounded-b-[3rem] px-5 py-2.5 text-xs font-semibold tracking-wide transition-all active:scale-[0.98] ${
             added
-              ? "bg-fresh text-accent-foreground shadow-[0_10px_24px_-10px_rgba(47,111,68,0.55)]"
-              : "bg-foreground text-background shadow-[0_10px_24px_-12px_rgba(28,20,16,0.55)] hover:bg-accent hover:text-accent-foreground hover:shadow-[0_12px_28px_-10px_rgba(196,43,35,0.5)]"
+              ? "bg-foreground text-background shadow-[0_10px_24px_-10px_rgba(250,245,242,0.38)]"
+              : "bg-accent text-accent-foreground shadow-[0_10px_24px_-10px_rgba(225,45,36,0.55)] hover:bg-[#ff3b30] hover:shadow-[0_12px_28px_-8px_rgba(225,45,36,0.72)]"
           }`}
         >
           <span>{added ? "Added to cart" : "Add to cart"}</span>

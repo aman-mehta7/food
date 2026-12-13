@@ -22,7 +22,7 @@ export function SceneLoader({ className }: SceneLoaderProps) {
       aria-label="Loading 3D burger"
       style={{
         background:
-          "radial-gradient(circle at 50% 50%, rgba(247, 241, 232, 0.9) 0%, rgba(247, 241, 232, 0.45) 58%, transparent 100%)",
+          "radial-gradient(circle at 50% 50%, var(--loader-bg) 0%, var(--loader-bg-mid) 58%, transparent 100%)",
       }}
     >
       <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6">
