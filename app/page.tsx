@@ -29,8 +29,8 @@ export default function HomePage() {
                 </p>
               </div>
                 <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                  {featured.map((item) => (
-                    <FoodCard key={item.id} item={item} />
+                  {featured.map((item, idx) => (
+                    <FoodCard key={item.id} item={item} index={idx} />
                   ))}
                 </div>
               </section>

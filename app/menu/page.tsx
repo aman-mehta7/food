@@ -37,8 +37,8 @@ export default function MenuPage() {
                 {category}
               </h2>
               <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {items.map((item) => (
-                  <FoodCard key={item.id} item={item} />
+                {items.map((item, idx) => (
+                  <FoodCard key={item.id} item={item} index={idx} />
                 ))}
               </div>
             </section>
