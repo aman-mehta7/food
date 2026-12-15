@@ -37,3 +37,16 @@ lib/
 
 - Data is mock/local only — no auth, database, or payments yet.
 - `FoodCanvas` is a client-only R3F stub ready for future 3D food scenes.
+
+## GitHub Pages
+
+Every push to `main` builds a static export and deploys it to GitHub Pages through
+the [deployment workflow](.github/workflows/deploy-pages.yml).
+
+The live project page is:
+
+https://aman-mehta7.github.io/food/
+
+GitHub Pages only serves static files. Its build omits the `app/api` route
+handlers, so login/register/auth flows require a server deployment with
+`BACKEND_API_URL` configured.
